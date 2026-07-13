@@ -1,0 +1,29 @@
+server:
+  port: ${PORT:3000}
+
+spring:
+  application:
+    name: github-access-report
+
+github:
+  # "token" (Personal Access Token) or "app" (GitHub App installation token)
+  auth-type: ${GITHUB_AUTH_TYPE:token}
+  token: ${GITHUB_TOKEN:}
+  app:
+    id: ${GITHUB_APP_ID:}
+    installation-id: ${GITHUB_APP_INSTALLATION_ID:}
+    # Must be a PKCS#8 PEM file. If GitHub gave you a PKCS#1 key
+    # ("-----BEGIN RSA PRIVATE KEY-----"), convert it first with:
+    #   openssl pkcs8 -topk8 -inform PEM -outform PEM -in original.pem -out private-key.pem -nocrypt
+    private-key-path: ${GITHUB_APP_PRIVATE_KEY_PATH:}
+    private-key: ${GITHUB_APP_PRIVATE_KEY:}
+
+app:
+  api-key: ${API_KEY:}
+  cache-ttl-seconds: ${CACHE_TTL_SECONDS:300}
+  collaborator-concurrency: ${COLLABORATOR_CONCURRENCY:10}
+
+logging:
+  level:
+    root: INFO
+    com.example.githubaccessreport: INFO
